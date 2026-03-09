@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="description"
         content="">
-  <meta name="keywords" content="PhysConvex">
+  <meta name="keywords" content="EVolT">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PhysConvex: Physics-Informed Dynamic Convex Fields for Reconstruction and Simulation</title>
+  <title>Multi-view 3D Reconstruction with Transformers</title>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
@@ -88,24 +88,37 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">PhysConvex: Physics-Informed Dynamic Convex Fields for Reconstruction and Simulation</h1>
+          <h1 class="title is-1 publication-title">Multi-view 3D Reconstruction with Transformers</h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
               <a href="https://danalaina.github.io/">Dan Wang</a><sup>1</sup>,</span>
             <span class="author-block">
-              <a href="https://xrcui.github.io/">Xinrui Cui</a><sup>2</sup>,</span>
+              <a href="https://xrcui.github.io/">Xinrui Cui</a><sup>1</sup>,</span>
             <span class="author-block">
-              <a href="https://serge.belongie.com/">Serge Belongie</a><sup>3</sup>,
+              <a href="http://staff.ustc.edu.cn/~xunchen/">Xun Chen</a><sup>2</sup>,
             </span>
             <span class="author-block">
-              <a href="https://cseweb.ucsd.edu/~ravir/">Ravi Ramamoorthi</a><sup>2</sup>,
+              <a href="https://zhengxiazou.github.io/">Zhengxia Zou</a><sup>3</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://www.shitianyang.tech/">Tianyang Shi</a><sup>4</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://datascienceandhealth.ubc.ca/people/tim-salcudean-0">Septimiu Salcudean</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://people.ece.ubc.ca/~zjanew/">Z. Jane Wang</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://ipl.ece.ubc.ca/">Rabab Ward</a><sup>1</sup>
             </span>
           </div>
 
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup>University of California, San Diego</span>
-            <span class="author-block"><sup>2</sup>University of North Texas</span>
-            <span class="author-block"><sup>3</sup>University of Copenhagen</span>
+            <span class="author-block"><sup>1</sup>University of British Columbia</span>
+            <span class="author-block"><sup>2</sup>University of Science and Technology of China</span>
+            <span class="author-block"><sup>3</sup>University of Michigan, Ann Arbor</span>
+            <span class="author-block"><sup>4</sup>NetEase Fuxi AI Lab</span>
           </div>
 
           <div class="column has-text-centered">
@@ -121,7 +134,7 @@
                 </a>
               </span> -->
               <span class="link-block">
-                <a href="https://arxiv.org/html/2602.18886v1"
+                <a href="https://arxiv.org/pdf/2103.12957"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="ai ai-arxiv"></i>
@@ -131,6 +144,18 @@
               </span>
 
               <!-- Video Link. -->
+              </div>
+              <!-- Added image for model visualization -->
+              <div class="publication-image" style="margin-top: 1rem;">
+                <img src="./static/images/flow.png" alt="Model visualization" style="max-width:100%;height:auto;">
+              </div>
+              <!-- Description paragraph for MINT -->
+              <div class="publication-description" style="margin-top: 1rem; text-align: justify;">
+                <p>
+                  We introduce a Transformer-based framework for multi-view 3D object reconstruction that unifies feature extraction and view fusion into a single, cohesive network. By reframing 3D reconstruction as a "sequence-to-sequence" prediction problem, our encoder-decoder structure naturally explores multi-level correspondences and associations between 2D input views and the 3D output volume. We identify and address the "divergence decay" phenomenon by implementing a view-divergence enhancing operation within our self-attention layers. This approach achieves superior results on the ShapeNet dataset while utilizing only 30% of the parameters required by contemporary CNN-based methods, demonstrating superior scaling capabilities as the number of input views increases.
+                </p>
+              </div>
+
               <!-- <span class="link-block">
                 <a href="https://www.youtube.com/watch?v=MrKrnHhk8IA"
                    class="external-link button is-normal is-rounded is-dark">
@@ -253,20 +278,8 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Reconstructing and simulating dynamic scenes only from videos with both visual realism and physical consistency remains a fundamental challenge. Existing 3D representations, such as NeRFs and 3DGS, excel in appearance reconstruction but struggle to capture complex material deformation and dynamics. We propose PhysConvex, a Physics-informed Dynamic Convex Field that unifies visual reconstruction and physical simulation. PhysConvex represents deformable radiance fields using physically grounded 3D convex primitives governed by continuum mechanics. We introduce a boundary-driven dynamic convex representation that models deformation through vertex and surface dynamics, capturing spatially adaptive, non-uniform deformation, and evolving boundaries. To efficiently simulate complex geometries and heterogeneous materials, we further develop a reduced-order convex simulation that advects dynamic convex fields using neural skinning eigenmodes as shape- and material-aware deformation bases with time-varying reduced DOFs under Newtonian dynamics. Convex dynamics also offers compact, gap-free volumetric coverage, enhancing both geometric efficiency and simulation fidelity. Experiments demonstrate that PhysConvex achieves physically consistent dynamic reconstruction of geometry, appearance, and physical properties from videos, outperforming existing methods.
+            Deep CNN-based methods have so far achieved the state of the art results in multi-view 3D object reconstruction. Despite the considerable progress, the two core modules of these methods - view feature extraction and multi-view fusion, are usually investigated separately, and the relations among multiple input views are rarely explored. Inspired by the recent great success in Transformer models, we reformulate the multi-view 3D reconstruction as a sequence-to-sequence prediction problem and propose a framework named 3D Volume Transformer. Unlike previous CNN-based methods using a separate design, we unify the feature extraction and view fusion in a single Transformer network. A natural advantage of our design lies in the exploration of view-to-view relationships using self-attention among multiple unordered inputs. On ShapeNet - a large-scale 3D reconstruction benchmark, our method achieves a new state-of-the-art accuracy in multi-view reconstruction with fewer parameters (70% less) than CNN-based methods. Experimental results also suggest the strong scaling capability of our method. Our code will be made publicly available.
           </p>
-          <!-- <p>
-            Our approach augments neural radiance fields
-            (NeRF) by optimizing an
-            additional continuous volumetric deformation field that warps each observed point into a
-            canonical 5D NeRF.
-            We observe that these NeRF-like deformation fields are prone to local minima, and
-            propose a coarse-to-fine optimization method for coordinate-based models that allows for
-            more robust optimization.
-            By adapting principles from geometry processing and physical simulation to NeRF-like
-            models, we propose an elastic regularization of the deformation field that further
-            improves robustness.
-          </p> -->
         </div>
       </div>
     </div>
@@ -292,6 +305,12 @@
   <div class="container is-max-desktop">
 
     <div class="columns is-centered">
+
+    </div>
+    <!-- Added image for model visualization -->
+    <div class="publication-image" style="margin-top: 1rem;">
+      <img src="./static/images/chair_display.png" alt="Model visualization" style="max-width:100%;height:auto;">
+    </div>
 
       <!-- Visual Effects. -->
       <!-- <div class="column">
@@ -428,11 +447,13 @@
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
-    <pre><code>@article{wang2026physconvex,
-  title={PhysConvex: Physics-Informed 3D Dynamic Convex Radiance Fields for Reconstruction and Simulation},
-  author={Wang, Dan and Cui, Xinrui and Belongie, Serge and Ramamoorthi, Ravi},
-  journal={arXiv preprint arXiv:2602.18886},
-  year={2026}
+    <pre><code>@InProceedings{Wang_2021_ICCV,
+    author    = {Wang, Dan and Cui, Xinrui and Chen, Xun and Zou, Zhengxia and Shi, Tianyang and Salcudean, Septimiu and Wang, Z. Jane and Ward, Rabab},
+    title     = {Multi-View 3D Reconstruction With Transformers},
+    booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+    month     = {October},
+    year      = {2021},
+    pages     = {5722-5731}
 }</code></pre>
   </div>
 </section>
